@@ -31,6 +31,8 @@ Comic devices (outlines, straight-edged star polygons, "pow" bursts, outlined ca
 
 Write down whether it is an event or a process. An event has a moment of contact (a hit, an explosion, a cast). A process changes something over time with no single moment (freezing, burning, dissolving, petrifying, growth, corrosion, charging): its timing is set by its cause, its drama lives in a moving front and in the material changing, and flashes, shake and hit stop belong only to moments where something actually strikes. Then write down the event or process (hit, explosion, cast, buff, transformation), its gameplay footprint (single target, a radius in metres, a cone, a line, a zone and how long it lasts; decide one when nobody gave it), its weight (light, heavy, ultimate), the style, the engine and the gameplay camera (distance, FOV, framing). In an existing project, record the tone mapper, bloom, exposure and units, and look at two of its existing effects; brightness depends on them (`references/brightness.md`).
 
+The element the person named is the subject. When they ask for a trail, an aura, a projectile or an impact, that element is the primary shape: it gets the reference breakdown, most of the work and the review. Layers you add around it (impact, light, world reaction) support it and never outshine it.
+
 Work out the on-screen scale: pixels per metre at the target is `screenHeight / (2 * distance * tan(fov / 2))`. A 1.8 m character 10 m away with a 40 degree FOV is about 270 px tall at 1080p, so a 2 cm spark is 3 px and a 2 m slash is 300 px. Elements narrower than about 3 px disappear.
 
 ### 2. Reference breakdown
