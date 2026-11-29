@@ -1,56 +1,113 @@
+<div align="center">
+
 # rng-vfx
 
-**A game VFX skill for coding agents.** Six styles, three engines, built and tested the way skills should be: by letting a fresh agent make effects with it and judging the results blind against an agent without it.
+**A game VFX skill for coding agents.**<br>
+Six styles, three engines, tested blind against agents without it.
 
-![rng-vfx showreel: black hole, portal, sci-fi shield, fireball, divine slash, blood nova, barrel explosion, AoE](docs/showreel.gif)
+[![Stars](https://img.shields.io/github/stars/MRRengi/rng-vfx?style=flat&color=e0b04a)](https://github.com/MRRengi/rng-vfx/stargazers)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757)](#install)
+[![Codex · Cursor](https://img.shields.io/badge/Codex%20%C2%B7%20Cursor-AGENTS.md-555)](AGENTS.md)
 
-| Black hole pulling units in | Sci-fi shield with floating breaches | Stylized fireball with burning particles |
-|---|---|---|
-| ![Black hole with an accretion disk pulling units in](docs/black-hole.gif) | ![Seamless sci-fi shield with floating holes from hits](docs/scifi-shield.gif) | ![Stylized fireball thrown from the hand, particles burning out](docs/stylized-fireball.gif) |
-| **Divine slash, isometric survivors-like** | **Dark fantasy blood nova** | **Realistic fuel barrel explosion** |
-| ![Divine gold slash hitting three enemies](docs/divine-slash.gif) | ![Dark fantasy blood nova](docs/dark-fantasy-nova.gif) | ![Fuel barrel explosion](docs/realism-barrel.gif) |
-| **Isometric pixel-art healing aura** | **Skeleton spirit summoned from a portal** | **Realistic frag grenade** |
-| ![Isometric pixel-art healing aura](docs/pixel-heal.gif) | ![Black and red skeleton spirit rising from a ground portal](docs/skeleton-summon.gif) | ![Realistic grenade explosion](docs/realism-explosion.gif) |
+<img src="docs/showreel.gif" width="100%" alt="rng-vfx showreel: black hole, portal, sci-fi shield, fireball, divine slash, blood nova, barrel explosion, AoE">
 
-Every effect above was made by a fresh agent in three.js, using only this skill and procedural shaders: no textures, no image generation, no hand edits. The divine slash came from one line a game developer would actually type: *"make me a slash on enemies in a divine style for my isometric top-down survivors-like"*. The shield came from *"a seamless sci-fi shield around the character, hits make beautiful floating holes in it"*, the black hole from *"a black hole with a singularity that pulls units inside"*.
+[Gallery](#gallery) · [With and without](#same-prompt-with-and-without-the-skill) · [Why](#why) · [What's inside](#whats-inside) · [Install](#install) · [How it was tested](#how-it-was-tested)
+
+</div>
+
+## Same prompt, with and without the skill
+
+> *"Give me a dynamic trail behind a sledgehammer, holy power and energy."*
+
+The same prompt, word for word, given to two fresh agents. Nothing else: no hints on how to build or check it.
+
+<table>
+<tr>
+<th width="50%">Without the skill</th>
+<th width="50%">With rng-vfx</th>
+</tr>
+<tr>
+<td><img src="docs/hammer-without-skill.gif" width="100%" alt="Hammer trail without the skill: a flat white arc"></td>
+<td><img src="docs/hammer-with-skill.gif" width="100%" alt="Hammer trail with rng-vfx: a layered gold trail that swells with the swing speed"></td>
+</tr>
+<tr>
+<td>A big white arc of even brightness, washed out by bloom, with a light pillar and a ground sigil.</td>
+<td>The trail is the subject. Its width, brightness and life follow the hammer's speed, so the wind-up leaves almost nothing and the smash blazes. Hot edge, saturated gold body, wisps and two spiralling filaments; it burns away from the tail while holy motes rise and sparks fall.</td>
+</tr>
+</table>
+
+## Gallery
+
+Every effect here was made by a fresh agent in three.js using only this skill and procedural shaders: no textures, no image generation, no hand edits.
+
+<table>
+<tr>
+<td width="33%" align="center"><img src="docs/black-hole.gif" width="100%" alt="Black hole with an accretion disk pulling units in"><br><sub><b>Black hole pulling units in</b></sub></td>
+<td width="33%" align="center"><img src="docs/scifi-shield.gif" width="100%" alt="Seamless sci-fi shield with floating holes from hits"><br><sub><b>Sci-fi shield with floating breaches</b></sub></td>
+<td width="33%" align="center"><img src="docs/stylized-fireball.gif" width="100%" alt="Stylized fireball thrown from the hand, particles burning out"><br><sub><b>Stylized fireball</b></sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/divine-slash.gif" width="100%" alt="Divine gold slash hitting three enemies"><br><sub><b>Divine slash, isometric survivors-like</b></sub></td>
+<td align="center"><img src="docs/dark-fantasy-nova.gif" width="100%" alt="Dark fantasy blood nova"><br><sub><b>Dark fantasy blood nova</b></sub></td>
+<td align="center"><img src="docs/realism-barrel.gif" width="100%" alt="Fuel barrel explosion"><br><sub><b>Realistic fuel barrel explosion</b></sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/pixel-heal.gif" width="100%" alt="Isometric pixel-art healing aura"><br><sub><b>Isometric pixel-art healing aura</b></sub></td>
+<td align="center"><img src="docs/skeleton-summon.gif" width="100%" alt="Black and red skeleton spirit rising from a ground portal"><br><sub><b>Skeleton spirit from a portal</b></sub></td>
+<td align="center"><img src="docs/realism-explosion.gif" width="100%" alt="Realistic grenade explosion"><br><sub><b>Realistic frag grenade</b></sub></td>
+</tr>
+</table>
+
+The prompts were one line each, the way a game developer would actually type them: *"make me a slash on enemies in a divine style for my isometric top-down survivors-like"*, *"a seamless sci-fi shield around the character, hits make beautiful floating holes in it"*, *"a black hole with a singularity that pulls units inside"*.
 
 ### A process, not a hit
 
-*"An object gradually turning frozen, as if ice comes rushing in with the wind from one side and freezes it."*
+> *"An object gradually turning frozen, as if ice comes rushing in with the wind from one side and freezes it."*
 
-![A dummy freezing in gusts of icy wind: frost crawls from the windward side, rime grows into the wind, glazed ice with cracks forms behind the front](docs/wind-freeze.gif)
+<img src="docs/wind-freeze.gif" width="100%" alt="A dummy freezing in gusts of icy wind: frost crawls from the windward side, rime grows into the wind, glazed ice with cracks forms behind the front">
 
-No flash, no shake: the freeze front follows four gusts of wind, speeding up and stalling, with grey frost, a white feathery edge and glazed, lit ice behind it. Rime grows upwind and snow sticks to the windward side.
+No flash and no shake. The freeze front follows four gusts of wind, speeding up and stalling: grey frost, a white feathery edge, then glazed, lit ice. Rime grows upwind and snow sticks to the windward side.
 
-### Same request, with and without the skill
+### One prompt, three runs
 
-*"A portal in the forest for an RPG like Dragon Age 2"*, given word for word to four fresh agents: one without the skill, three with it.
+> *"A portal in the forest for an RPG like Dragon Age 2"*
 
-| Without the skill | With the skill, run 1 |
-|---|---|
-| ![Portal without the skill](docs/portal-without-skill.gif) | ![Portal with the skill, run 1](docs/portal-with-skill.gif) |
-| **With the skill, run 2** | **With the skill, run 3** |
-| ![Portal with the skill, run 2](docs/portal-with-skill-run2.gif) | ![Portal with the skill, run 3](docs/portal-with-skill-run3.gif) |
+<table>
+<tr>
+<td width="25%" align="center"><img src="docs/portal-without-skill.gif" width="100%" alt="Portal without the skill"><br><sub>Without the skill</sub></td>
+<td width="25%" align="center"><img src="docs/portal-with-skill.gif" width="100%" alt="Portal with the skill, run 1"><br><sub>With the skill, run 1</sub></td>
+<td width="25%" align="center"><img src="docs/portal-with-skill-run2.gif" width="100%" alt="Portal with the skill, run 2"><br><sub>Run 2</sub></td>
+<td width="25%" align="center"><img src="docs/portal-with-skill-run3.gif" width="100%" alt="Portal with the skill, run 3"><br><sub>Run 3</sub></td>
+</tr>
+</table>
 
-All three skill runs build a dark swirling well with a torn hot rim, bend the air around it, light the trees and the dummy, and open from a crack with anticipation; the run without the skill is a washed-out disc cropped by its own camera.
+All three skill runs build a dark swirling well with a torn hot rim, bend the air around it, light the trees and the dummy, and open from a crack with anticipation. The run without the skill is a washed-out disc cropped by its own camera.
 
 ## Why
 
-Agents already know what League of Legends, Genshin or Battlefield effects look like. What they get wrong is the rest: a grenade drawn as a fuel fireball, smoke that floats off as one lump, effects too timid to have weight, nothing reacting on the target or the ground, jittery or aliased motion, and brightness that behaves differently in every engine. rng-vfx gives the agent the way a lead VFX artist works (brief, reference breakdown, plan, build in passes, review stills and motion against the reference) plus the knowledge that is easy to get wrong, and leaves the look to the genre's real references.
+Agents already know what League of Legends, Genshin or Battlefield effects look like. What they get wrong is the rest:
+
+- a grenade drawn as a fuel fireball, smoke that floats off as one lump;
+- effects too timid to have weight, nothing reacting on the target or the ground;
+- a slow freeze staged as an explosion, ice that glows like magic;
+- jittery or aliased motion, and brightness that behaves differently in every engine.
+
+rng-vfx gives the agent the way a lead VFX artist works (brief, reference breakdown, plan, build in passes, review stills and motion against the reference) plus the knowledge that is easy to get wrong, and leaves the look to the genre's real references.
 
 ## What's inside
 
-| | |
+| File | What it holds |
 |---|---|
 | `SKILL.md` | the seven qualities of a shipped effect and the process from brief to review |
 | `references/styles/` | realism, stylized (MOBA), anime, toon, dark fantasy, pixel: look, typical timing, signature shapes, how generated versions fall short |
-| `references/craft.md` | classical effects-animation principles (after Joseph Gilland's *Elemental Magic* I and II): animating energy, designed shapes and boundaries, large forms before detail, scale through timing and detail, choreography and rhythm, magic |
-| `references/elements.md` | slashes, flashes, projectiles, rings, sparks, debris, explosions by type, smoke, fire, splashes and liquids, lightning, impact frames, hit reactions, decals, light |
+| `references/craft.md` | classical effects-animation principles (after Joseph Gilland's *Elemental Magic* I and II): animating energy, designed shapes and boundaries, scale through timing and detail, choreography, magic |
+| `references/elements.md` | slashes, flashes, projectiles, rings, sparks, debris, explosions by type, smoke, fire, liquids, translucent matter, lightning, impact frames, hit reactions, decals, light |
 | `references/motion.md` | easing, flicker, stepped animation, popping, anti-aliasing, fast motion, hit stop, camera shake |
 | `references/physics.md` | closed-form motion with drag, smoke, fire, explosions, sparks, debris, liquids |
 | `references/brightness.md` | brightness relative to bloom in three.js, Unity URP and HDRP, Unreal |
 | `references/engines/` | three.js, Unity (VFX Graph, Shuriken, Shader Graph), Unreal (Niagara, materials) |
-| `scripts/capture_strip.py` | renders review stills and a frame-by-frame motion sheet of a web effect headlessly, or a few chosen frames for fast iteration |
+| `scripts/capture_strip.py` | renders review stills and a frame-by-frame motion sheet of a web effect headlessly |
 
 The knowledge comes from classical effects animation (Gilland), Riot's League of Legends VFX style guide and clarity articles, and the critiques senior artists give on [realtimevfx.com](https://realtimevfx.com): why a shockwave is invisible except where it kicks up dust, why debris must be lit like the ground, why a burst that lingers reads as weak, why a straight cut at the end of a trail looks cheap. Each rule says why, so the agent can apply it to effects the skill never mentions.
 
@@ -65,14 +122,14 @@ The knowledge comes from classical effects animation (Gilland), Riot's League of
 
 **Any agent that reads skills:** copy `skills/rng-vfx/` into the agent's skills folder (for Claude Code: `~/.claude/skills/rng-vfx/`).
 
-**Other agents (Codex, Cursor, etc.):** point them at `AGENTS.md`, which routes to the same files.
+**Codex, Cursor and others:** point them at [`AGENTS.md`](AGENTS.md), which routes to the same files.
 
 ## How it was tested
 
-`evals/` holds the harness and the protocol. Each round, two fresh agents get the same effect request: one with the skill, one without. The results are compared side by side as clips from the gameplay and close cameras by a game developer who ships his own VFX. Since round 8 the requests are written by him in his own words, and the agents get nothing else: no hints on how to build or check the effect, so the test measures the skill and not the prompt.
+Each round, fresh agents get the same effect request, one with the skill and one without, and a game developer who ships his own VFX compares the results as clips from the gameplay and close cameras. Since round 8 the requests are written by him in his own words and the agents get nothing else, so the test measures the skill and not the prompt.
 
-Ten rounds so far. The early rulebook version made agents timid and cartoonish and lost to the baseline; the reference-driven rewrite started winning; craft principles, artist critiques and the rule that every boundary of an effect is designed turned it into a clear win ("better by an order of magnitude" on the last round). Feedback was never patched in as a rule for one effect: each complaint became a general principle with its reason. Results per round are in [`evals/README.md`](evals/README.md). Run the same evals to check a change before you send it.
+26 rounds so far. The early rulebook version made agents timid and cartoonish and lost to the baseline; the reference-driven rewrite started winning; craft principles, artist critiques and designed boundaries turned it into a clear win. Every complaint became a general principle with its reason, never a patch for one effect. The harness, the protocol and the results of every round are in [`evals/`](evals/README.md).
 
 ## License
 
-MIT.
+[MIT](LICENSE)
