@@ -32,8 +32,8 @@ The same prompt, word for word, given to two fresh agents. Nothing else: no hint
 <td><img src="docs/hammer-with-skill.gif" width="100%" alt="Hammer trail with rng-vfx: a layered gold trail that swells with the swing speed"></td>
 </tr>
 <tr>
-<td>A big white arc of even brightness, washed out by bloom, with a light pillar and a ground sigil.</td>
-<td>The trail is the subject. Its width, brightness and life follow the hammer's speed, so the wind-up leaves almost nothing and the smash blazes. Hot edge, saturated gold body, wisps and two spiralling filaments; it burns away from the tail while holy motes rise and sparks fall.</td>
+<td valign="top">A big white arc of even brightness, washed out by bloom, with a light pillar and a ground sigil.</td>
+<td valign="top">The trail is the subject. Its width, brightness and life follow the hammer's speed, so the wind-up leaves almost nothing and the smash blazes. Hot edge, saturated gold body, wisps and two spiralling filaments; it burns away from the tail while holy motes rise and sparks fall.</td>
 </tr>
 </table>
 
