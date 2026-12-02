@@ -7,6 +7,7 @@ Six styles, three engines, tested blind against agents without it.
 
 [![Stars](https://img.shields.io/github/stars/MRRengi/rng-vfx?style=flat&color=e0b04a)](https://github.com/MRRengi/rng-vfx/stargazers)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Website](https://img.shields.io/badge/site-rengi.dev%2Fvfx-111)](https://rengi.dev/vfx)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757)](#install)
 [![Codex · Cursor](https://img.shields.io/badge/Codex%20%C2%B7%20Cursor-AGENTS.md-555)](AGENTS.md)
 
