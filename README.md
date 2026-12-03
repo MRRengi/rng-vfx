@@ -15,6 +15,8 @@ Six styles, three engines, tested blind against agents without it.
 
 [Gallery](#gallery) · [With and without](#same-prompt-with-and-without-the-skill) · [Why](#why) · [What's inside](#whats-inside) · [Install](#install) · [How it was tested](#how-it-was-tested)
 
+⭐ **If it made your effects better, a star helps other developers find it.**
+
 </div>
 
 ## Same prompt, with and without the skill
@@ -124,6 +126,8 @@ The knowledge comes from classical effects animation (Gilland), Riot's League of
 **Any agent that reads skills:** copy `skills/rng-vfx/` into the agent's skills folder (for Claude Code: `~/.claude/skills/rng-vfx/`).
 
 **Codex, Cursor and others:** point them at [`AGENTS.md`](AGENTS.md), which routes to the same files.
+
+**Guides on the website:** by engine ([Unity](https://rengi.dev/vfx/unity) · [Unreal](https://rengi.dev/vfx/unreal) · [three.js](https://rengi.dev/vfx/threejs)) and by style ([anime](https://rengi.dev/vfx/anime) · [stylized MOBA](https://rengi.dev/vfx/stylized) · [realism](https://rengi.dev/vfx/realism) · [dark fantasy](https://rengi.dev/vfx/dark-fantasy) · [pixel art](https://rengi.dev/vfx/pixel)). More free tools and skills for game developers at [rengi.dev](https://rengi.dev).
 
 ## How it was tested
 
