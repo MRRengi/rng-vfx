@@ -25,20 +25,23 @@ Contents:
 
 ## Foundations
 
-**Shapes come from math, not noise.** Build silhouettes from signed distance functions in the fragment shader: circles, capsules, crescents (difference of two circles), segments, and for toon star polygons. A designed silhouette with a crisp edge reads at any distance; then use noise only to break that edge (offset the distance by low-amplitude fbm) and to drive erosion over life. Noise sampled as colour or alpha on its own looks like grain or dirt.
+**Shapes come from math, not noise.** Build silhouettes from signed distance functions in the fragment shader: circles, capsules, crescents (difference of two circles), segments, and for toon star polygons. A designed silhouette with a crisp edge reads at any distance; then use noise only to break that edge (offset the distance by low-amplitude fbm) and to drive erosion over life. Noise sampled as colour or alpha on its own looks like grain or dirt. When noises shape or animate a mask, multiply them rather than add them (adding averages toward grey), at scales about 2x apart (0.5, 1, 2; close scales like 0.8 and 1.2 phase visibly), with a per-particle offset and scroll speed so no two particles move alike. Matter and energy differ here: turbulent matter (smoke, dust) carries several octaves, large and small; clean energy (plasma, spirit light) carries mostly one smooth wave.
 
 **Colour ramp.** Map a single 0..1 "heat" or "density" value through the plan's ramp: smooth falloff for energy, realism and painted looks, a hard step only for toon and pixel. Keep the hottest value to the core (10 - 20% of the shape's area) and let the saturated body carry the colour. For energy, add a soft glow halo outside the body (a wider, fainter copy of the shape, or bloom on the core) and cast its light onto the target and the ground (a point light or a light card). On bright backgrounds an additive shape needs a faint darker alpha under-shape; outlines are for toon only.
 
 **Focus.** Value and saturation are an attention budget. Put the strongest contrast where the player must look (the impact point, a projectile's tip, the leading edge of a slash) and keep the rest of the effect in the middle of the value and saturation range; pure white and full saturation are spent only there. One dominant colour with a secondary accent reads; several competing colours turn to noise.
 
-**Reading at distance.** At the gameplay camera, lines, rings and streaks narrower than about 3 px (at 1080p) and sparks shorter than about 12 px vanish; clamp widths in pixels in the shader (world units per pixel at the particle's depth times the pixel minimum) so they survive distance without growing in the close-up. Typical primary-shape heights: a light hit about the size of the target's torso, a heavy hit or spell about the character's height or more, an explosion or ultimate several times that.
+**Reading at distance.** At the gameplay camera, lines, rings and streaks narrower than about 3 px (at 1080p) and sparks shorter than about 12 px vanish; clamp widths in pixels in the shader (world units per pixel at the particle's depth times the pixel minimum) so they survive distance without growing in the close-up. What the player must notice from far away grows or brightens with distance (clamped, so it stays above the readable floor); what sits at the aim point or on a target the player is tracking shrinks or moves aside, so the effect never hides the next shot. Typical primary-shape heights: a light hit about the size of the target's torso, a heavy hit or spell about the character's height or more, an explosion or ultimate several times that.
 
-**Erosion over life (a life map).** Give the shape a grayscale map that says when each pixel dies (big smooth blobs, not fine noise), and discard where `map < age01`. The shape then breaks into large pieces from the edges inward instead of fading or shrinking uniformly. Add a thin bright or dark band at the erosion edge for burning or dissolving looks.
+**Erosion over life (a life map).** Give the shape a grayscale map that says when each pixel dies (big smooth blobs, not fine noise), and discard where `map < age01`. The shape then breaks into large pieces from the edges inward instead of fading or shrinking uniformly. Add a thin bright or dark band at the erosion edge for burning or dissolving looks. A life map is data, not colour (sample it linearly, never through sRGB), and a soft erosion with feather f runs its threshold over -f to 1 + f, or the shape never fully appears or fully leaves.
+
+**Pick the primitive per phase.** Particles suit the intro (scattered spawn, scale pops); a mesh shell suits a sustained or idle state (real volume, less overdraw, no visible repetition); a long-lived surface multiplies textures at different tiling and pan speeds instead of looping a flipbook whose frames become recognisable. A flowing surface (lava, a magic pool, an aura) pans along a flow field in two phases offset by half a cycle, cross-faded, so the distortion resets without a visible jump.
 
 **Blending.**
 - Additive: light (flashes, energy, sparks). Brightens only; disappears on bright backgrounds, so give important additive shapes a dark alpha-blended under-shape.
 - Alpha: matter (smoke, dust, debris, blood, toon shapes).
 - Premultiplied: fire and anything that glows and occludes at once; the alpha says how much it blocks, the colour how much it emits.
+- Plan for the background, not only against black: on a bright scene additive light vanishes, so give the focal shape an alpha or premultiplied body (or an opaque emissive base) and keep additive for the highlights.
 
 ## Contact flash
 
@@ -49,6 +52,8 @@ The contact flash says where and how hard. It is small, hot and short.
 - Size: 0.3 - 0.5 m across for a light hit, 0.6 - 1.0 m for a heavy one (glints can run longer).
 - Timing: full size on the contact frame or the next, holds 1 - 2 frames, then shrinks and fades over 2 - 4 frames.
 - Never cover the target: the flash sits on the impact point, in front of the surface, and is smaller than the character's torso; the target is lit by it, not hidden by it.
+
+Keep "where it hit" apart from "it counted": a small instant mark stays where the blow landed, and the confirmation (flare, flinch) follows the target. Merged, the confirmation slides off a moving target or the mark hides where the shot actually went.
 
 ## Slash
 
@@ -95,6 +100,8 @@ A slash is the trail of a weapon swung by someone, so it lives in the world, not
 - Made of the material that broke (the ground's soil and rock, the barrel's metal) and lit and shaded by the scene's light, so they belong to the world; unlit dark pieces read as black holes. Chunks of soil leave short dust trails.
 
 ## Explosions
+
+The emission pattern tells the cause: everything at once reads as a dry, instant blast; a rising stream reads as burning fuel; a run of random sub-bursts reads as several charges or a structure failing.
 
 Decide the type first; it changes everything:
 - **Fragmentation grenade, artillery, mine:** mostly dirt and dust. A flash of 1 - 2 frames, a small fireball that is gone within about 0.1 - 0.2 s, a dark ejecta column of soil thrown up in a cone, a fast low dust skirt, grey-brown smoke, debris and a dark scorch.
@@ -207,6 +214,8 @@ Some energy does not glow, it bends light: heat, a pressure front, gravity, a fo
 - **Fields and surfaces:** shields, glass and water bend the background at their edges and where they ripple, more than in their flat middle.
 
 ## Light
+
+Particles belong to the scene's light and air: smoke and dust take the scene's shadows, fog and exposure, or they look composited (unfogged smoke turns into flat dark shapes at distance). A few large lights from an effect look better and cost less than a light per particle.
 
 - A point light at the effect for the flash frames, falling to 10% within a few frames; for fire and explosions, following the fireball and gone with it.
 - Place it in front of the surface on the hit side, never inside the target.

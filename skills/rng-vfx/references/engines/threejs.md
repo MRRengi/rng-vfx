@@ -65,6 +65,7 @@ float width = max(uWidth, uMinPx * worldPerPx);                             // e
 - `EffectComposer` → `RenderPass` → distortion pass → `UnrealBloomPass` → effect passes on linear HDR (impact frame) → `OutputPass` (tone mapping and sRGB) → display-space passes (palette reduction for pixel art).
 - Bloom: `UnrealBloomPass(resolution, strength, radius, threshold)` compares linear luminance with the threshold and has a hard knee; raise `bloomPass.highPassUniforms.smoothWidth.value` to about 0.15x the threshold. Threshold above every body colour (`../brightness.md`) so only cores and flashes bloom; strength about 0.2 - 0.4 for realism, 0.5 - 0.9 for stylized and anime energy, where the glow halo is part of the look. Keep a switch to disable bloom for the review pass.
 - Keep emitted values in a sane HDR range: a few times the bloom threshold, never thousands. On a real GPU bloom runs at reduced precision, so a few pixels in the tens of thousands overflow and black out the whole frame, and software WebGL hides it. Clamp the colour before bloom if anything can spike (a `ShaderPass` right after `RenderPass` that zeroes NaN and clamps to a ceiling such as 256), and look at the effect on a real GPU at least once.
+- When a ribbon, quad or shell draws nothing, check its triangle winding (or render it double-sided); when it draws black, look for invalid math in its fragment shader (a division by zero, `pow` or `sqrt` of a negative, `normalize` of a zero vector), since a NaN renders black and spreads through bloom.
 - Distortion: render distortion meshes (rings, heat) into a half-resolution `HalfFloatType` target as signed UV offsets, and offset the scene colour lookup by it in a `ShaderPass`.
 - Tone mapping: `THREE.ACESFilmicToneMapping` for realism with fire and explosions (AgX desaturates hot oranges toward salmon and white); AgX for realism without fire; `NeutralToneMapping` for stylized looks that must keep hue. Check a fireball frame after choosing.
 - `ShaderPass` clones its uniforms and cannot clone render-target textures: assign those after creating the pass.
@@ -77,6 +78,13 @@ float width = max(uWidth, uMinPx * worldPerPx);                             // e
 - Headless Chromium renders WebGL with SwiftShader (`--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`): fine for correctness, not for performance.
 
 ## Performance
+
+**Budgets that change design decisions** (any engine):
+- Overdraw costs layers x covered pixels x shader cost, and pixels grow with the square of size: fewer, larger particles beat many small ones, trim transparent texels, shrink fully faded particles to zero.
+- Soft, low-frequency layers (smoke, dust, fog fills) can render at reduced resolution and composite back; sharp elements (sparks, slashes, debris) stay at full resolution.
+- Tag each element essential (carries the gameplay message), flavour or ambient, so under load the engine cuts from the bottom; quality settings may drop decoration, never the shape, colour code or footprint that tells the player something.
+- Reuse instead of spawning: pool short-lived systems, route many identical bursts through one system, and drive variation through per-particle parameters into one shared material, since separate materials and blend modes break batching.
+- Small, very bright elements (sparks, glints) flicker in and out of bloom as they cross pixels; weight the first bloom downsample by 1 / (1 + luma) (a Karis average) or keep them under the threshold.
 
 - One draw call per layer with instancing; no mesh per particle; no allocations per frame (reuse vectors, update uniforms in place).
 - Overdraw dominates on mobile GPUs: few big transparent quads, discard fully transparent fragments, trim quads to their content.

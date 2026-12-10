@@ -53,7 +53,7 @@ Terminal velocity under linear drag is `g / k`. Pick `k` from the terminal veloc
 
 - **Vortex / orbit:** tangential velocity around an axis for tornadoes, portals, charge-up spirals.
 - **Attractors / conform to sphere:** pull particles into a shape for charge-ups and absorb effects. Pair with a timing curve so they snap in.
-- **Wind:** a constant plus low-frequency gusts, shared by all effects in the scene.
+- **Wind:** a constant plus low-frequency gusts, shared by all effects in the scene. One shared force field makes everything agree (particles, foliage, cloth, debris), and gameplay events push into it (a landing, a swing), so effects react to each other.
 - **Velocity inheritance:** sparks from a moving weapon or a moving explosion source inherit part of that velocity (20 - 60%).
 
 ### Collision

@@ -28,7 +28,7 @@ Anime action games and TV sakuga: Genshin Impact, Honkai: Star Rail, Zenless Zon
 | Break-up into glowing fragments | 12 | | 40 - 60 |
 | Sparkles / motes | 2 | | 30 - 60 |
 
-The contrast is the point: a very fast hit, a held strong shape, then a slower break-up.
+The contrast is the point: a very fast hit, a held strong shape, then a slower break-up. A strike reads long-short-long: a long anticipation pose, a strike of one or two frames with a sharp change of pose, a long held recovery. A glint announces the strike just before it lands (sharp for a blade, a soft wash for something blunt).
 
 ## Signature shapes
 

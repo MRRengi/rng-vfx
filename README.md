@@ -12,7 +12,7 @@ Six styles, three engines, tested blind against agents without it.
 
 <img src="docs/showreel.gif" width="100%" alt="rng-vfx showreel: black hole, portal, sci-fi shield, fireball, divine slash, blood nova, barrel explosion, AoE">
 
-[Gallery](#gallery) · [With and without](#same-prompt-with-and-without-the-skill) · [Why](#why) · [What's inside](#whats-inside) · [Install](#install) · [How it was tested](#how-it-was-tested)
+[Gallery](#gallery) · [With and without](#same-prompt-with-and-without-the-skill) · [Why](#why) · [What's inside](#whats-inside) · [Install](#install) · [How it was tested](#how-it-was-tested) · [Resources](docs/RESOURCES.md)
 
 </div>
 
@@ -109,7 +109,7 @@ rng-vfx gives the agent the way a lead VFX artist works (brief, reference breakd
 | `references/engines/` | three.js, Unity (VFX Graph, Shuriken, Shader Graph), Unreal (Niagara, materials) |
 | `scripts/capture_strip.py` | renders review stills and a frame-by-frame motion sheet of a web effect headlessly |
 
-The knowledge comes from classical effects animation (Gilland), Riot's League of Legends VFX style guide and clarity articles, and the critiques senior artists give on [realtimevfx.com](https://realtimevfx.com): why a shockwave is invisible except where it kicks up dust, why debris must be lit like the ground, why a burst that lingers reads as weak, why a straight cut at the end of a trail looks cheap. Each rule says why, so the agent can apply it to effects the skill never mentions.
+The knowledge comes from classical effects animation (Gilland), Riot's League of Legends VFX style guide and clarity articles, and the critiques senior artists give on [realtimevfx.com](https://realtimevfx.com): why a shockwave is invisible except where it kicks up dust, why debris must be lit like the ground, why a burst that lingers reads as weak, why a straight cut at the end of a trail looks cheap. Each rule says why, so the agent can apply it to effects the skill never mentions. The full reading list behind it, about 300 books, talks, breakdowns, threads and tools with what each one teaches, is in [`docs/RESOURCES.md`](docs/RESOURCES.md).
 
 ## Install
 

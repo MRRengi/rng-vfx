@@ -88,6 +88,13 @@ Temporal upscalers smear thin, fast, translucent things: sparks turn into faint 
 
 ## Scalability and budgets
 
+**Budgets that change design decisions** (any engine):
+- Overdraw costs layers x covered pixels x shader cost, and pixels grow with the square of size: fewer, larger particles beat many small ones, trim transparent texels, shrink fully faded particles to zero.
+- Soft, low-frequency layers (smoke, dust, fog fills) can render at reduced resolution and composite back; sharp elements (sparks, slashes, debris) stay at full resolution.
+- Tag each element essential (carries the gameplay message), flavour or ambient, so under load the engine cuts from the bottom; quality settings may drop decoration, never the shape, colour code or footprint that tells the player something.
+- Reuse instead of spawning: pool short-lived systems, route many identical bursts through one system, and drive variation through per-particle parameters into one shared material, since separate materials and blend modes break batching.
+- Small, very bright elements (sparks, glints) flicker in and out of bloom as they cross pixels; weight the first bloom downsample by 1 / (1 + luma) (a Karis average) or keep them under the threshold.
+
 - **Niagara Effect Types** (assets) set culling distance, max instances and significance per effect category. Assign every system to one.
 - Per-emitter **Scalability** settings (detail levels) disable flavor emitters on low settings: sparks and motes off first, critical gameplay shapes never.
 - Profile with the Niagara Debugger, `stat Niagara`, `stat GPU`, and the Shader Complexity view mode (overdraw).

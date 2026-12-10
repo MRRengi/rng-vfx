@@ -6,7 +6,7 @@ Contents: easing; continuity and flicker; stepped animation; birth and death; an
 
 ## Easing
 
-Nothing in a good effect moves linearly. Bursts, rings and slashes arrive on fast-out curves (outExpo, outQuart): most of the size in the first few frames, then a slow settle, which is what makes a hit feel sudden and heavy. Fades and dissolves ease in at the end so the last part goes quickly. A linear grow or fade reads as mechanical.
+Nothing in a good effect moves linearly. Bursts, rings and slashes arrive on fast-out curves (outExpo, outQuart): most of the size in the first few frames, then a slow settle, which is what makes a hit feel sudden and heavy. Fades and dissolves ease in at the end so the last part goes quickly. A linear grow or fade reads as mechanical. A phase never comes to a dead stop before the next one takes over: cut the end off an expansion's ease-out so it is still moving when the smoke or residue takes over, or the two read as separate effects.
 
 ## Continuity and flicker
 
@@ -33,7 +33,7 @@ Drawn styles hold drawings (on twos or threes) because the whole game is drawn t
 
 ## Momentum
 
-Anything that moves keeps moving until something stops it, and the stop is the event: a projectile that reaches its target is replaced by the impact on that same frame, never parked at the contact point while its trail catches up. A moving element that holds still for even two frames, with no hit stop or design behind it, reads as the game lagging, not as a choice. The same goes for the start: a moving thing appears already moving, out of its source or charge. Movement has to be readable too: anything the player should track (a projectile, a thrown blade) stays on screen for at least a few frames, so its speed from the gameplay camera may need to be lower than the physical value; a shot too fast to see is drawn as a hitscan streak, not as an object.
+Anything that moves keeps moving until something stops it, and the stop is the event: a projectile that reaches its target is replaced by the impact on that same frame (the same holds whenever an effect takes over from anything: a mesh becoming debris, a sign's light becoming particles, a body dissolving; the source switches off on the exact frame the effect starts), never parked at the contact point while its trail catches up. A moving element that holds still for even two frames, with no hit stop or design behind it, reads as the game lagging, not as a choice. The same goes for the start: a moving thing appears already moving, out of its source or charge. Movement has to be readable too: anything the player should track (a projectile, a thrown blade) stays on screen for at least a few frames, so its speed from the gameplay camera may need to be lower than the physical value; a shot too fast to see is drawn as a hitscan streak, not as an object.
 
 ## Fast motion
 
@@ -44,14 +44,14 @@ Anything moving more than a few pixels per frame strobes (reads as separate copi
 
 ## Hit stop and camera shake
 
-- Hit stop freezes the attacker, the target and the contact elements for a few frames on heavy hits; when it releases, motion resumes on its curve instead of jumping ahead to catch up.
-- Camera shake is smooth noise with a decaying envelope, a few pixels at its strongest and gone within 6 - 15 frames, biased along the hit direction. Per-frame random offsets read as a glitch, not an impact.
+- Hit stop freezes the attacker, the target and the contact elements for a few frames on heavy hits; when it releases, motion resumes on its curve instead of jumping ahead to catch up. Its length grows with the damage up to a hard cap (projectiles get less than melee). A frozen image must not look dead: the target shakes (horizontally on the ground, vertically in the air, decaying over the freeze) while the attacker barely drifts, and the target eases into its hurt pose over a few frames instead of snapping.
+- Camera shake is smooth noise with a decaying envelope, a few pixels at its strongest and gone within 6 - 15 frames, biased along the hit direction. Per-frame random offsets read as a glitch, not an impact. When several events shake the camera, accumulate a 0 - 1 "trauma" that decays steadily and apply its square: small hits then barely move the camera and big ones are violent. Attenuate it with distance from the event, and move only the rendered camera, never gameplay.
 
 ## Overlap
 
 Layers start and end at slightly different times: the flash, then the burst, then rings, sparks and residue each with their own curve. Everything starting and stopping together looks like one switch being flipped.
 
-The same holds for anything animated by bones (a creature, a summon, a weapon trail rig, a tentacle, a cloth or chain rig): its joints never switch poses together. The root leads, the joints further down the chain follow and settle a few frames later; poses change along arcs with easing, a bigger pose change gets more frames, and a pose that is still moving when the next one starts flows into it instead of stopping first. A whole rig snapping into a new pose on one curve reads as a glitch.
+The same holds for anything animated by bones (a creature, a summon, a weapon trail rig, a tentacle, a cloth or chain rig): its joints never switch poses together. The root leads, the joints further down the chain follow and settle a few frames later; poses change along arcs with easing, a bigger pose change gets more frames, and a pose that is still moving when the next one starts flows into it instead of stopping first. A whole rig snapping into a new pose on one curve reads as a glitch. A chain where each element follows its parent's position from a moment earlier (ribbons, tentacles, trails) lags and settles on its own, without animation.
 
 ## Frame rate
 
