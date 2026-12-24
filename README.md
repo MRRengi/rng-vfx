@@ -10,7 +10,7 @@ Six styles, three engines, tested blind against agents without it.
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757)](#install)
 [![Codex · Cursor](https://img.shields.io/badge/Codex%20%C2%B7%20Cursor-AGENTS.md-555)](AGENTS.md)
 
-<img src="docs/showreel.gif" width="100%" alt="rng-vfx showreel: black hole, portal, sci-fi shield, fireball, divine slash, blood nova, barrel explosion, AoE">
+<img src="docs/showreel.gif" width="100%" alt="rng-vfx showreel: black hole, anime dash, fuel barrel, sci-fi shield, divine slash, meteor, skeleton summon, MOBA heal, toon fireball, frag grenade">
 
 [Gallery](#gallery) · [With and without](#same-prompt-with-and-without-the-skill) · [Why](#why) · [What's inside](#whats-inside) · [Install](#install) · [How it was tested](#how-it-was-tested) · [Resources](docs/RESOURCES.md)
 
@@ -37,6 +37,23 @@ The same prompt, word for word, given to two fresh agents. Nothing else: no hint
 </tr>
 </table>
 
+> *"An anime dash-teleport about six metres forward, like in ZZZ."*
+
+<table>
+<tr>
+<th width="50%">Without the skill</th>
+<th width="50%">With rng-vfx</th>
+</tr>
+<tr>
+<td><img src="docs/dash-without-skill.gif" width="100%" alt="Dash without the skill: white afterimages and sparkles on a light grey ground"></td>
+<td><img src="docs/dash-with-skill.gif" width="100%" alt="Dash with rng-vfx: a crouch and a glint, then a saturated cyan streak across the whole six metres"></td>
+</tr>
+<tr>
+<td valign="top">Fast and full of manga speed lines, but nearly everything is white on light grey: the hero, the streak, the afterimages and the sparkles.</td>
+<td valign="top">A crouch and a glint, then a saturated cyan streak that covers all six metres in under five frames, so the whole line reads from the game camera. A skid on arrival, then the streak breaks up from the tail into sparkles and leaves a fading line on the ground.</td>
+</tr>
+</table>
+
 ## Gallery
 
 Every effect here was made by a fresh agent in three.js using only this skill and procedural shaders: no textures, no image generation, no hand edits.
@@ -56,6 +73,11 @@ Every effect here was made by a fresh agent in three.js using only this skill an
 <td align="center"><img src="docs/pixel-heal.gif" width="100%" alt="Isometric pixel-art healing aura"><br><sub><b>Isometric pixel-art healing aura</b></sub></td>
 <td align="center"><img src="docs/skeleton-summon.gif" width="100%" alt="Black and red skeleton spirit rising from a ground portal"><br><sub><b>Skeleton spirit from a portal</b></sub></td>
 <td align="center"><img src="docs/realism-explosion.gif" width="100%" alt="Realistic grenade explosion"><br><sub><b>Realistic frag grenade</b></sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/meteor-strike.gif" width="100%" alt="Realistic meteor strike throwing up a dark ejecta column and leaving a crater"><br><sub><b>Realistic meteor strike</b></sub></td>
+<td align="center"><img src="docs/moba-heal-over-time.gif" width="100%" alt="MOBA heal over time on an ally with four distinct ticks"><br><sub><b>MOBA heal over time, four ticks</b></sub></td>
+<td align="center"><img src="docs/toon-firebolt.gif" width="100%" alt="Toon fire projectile popping into round cel puffs on impact"><br><sub><b>Toon fire projectile</b></sub></td>
 </tr>
 </table>
 
@@ -128,7 +150,7 @@ The knowledge comes from classical effects animation (Gilland), Riot's League of
 
 Each round, fresh agents get the same effect request, one with the skill and one without, and a game developer who ships his own VFX compares the results as clips from the gameplay and close cameras. Since round 8 the requests are written by him in his own words and the agents get nothing else, so the test measures the skill and not the prompt.
 
-26 rounds so far. The early rulebook version made agents timid and cartoonish and lost to the baseline; the reference-driven rewrite started winning; craft principles, artist critiques and designed boundaries turned it into a clear win. Every complaint became a general principle with its reason, never a patch for one effect. The harness, the protocol and the results of every round are in [`evals/`](evals/README.md).
+31 rounds so far. The early rulebook version made agents timid and cartoonish and lost to the baseline; the reference-driven rewrite started winning; craft principles, artist critiques and designed boundaries turned it into a clear win. Every complaint became a general principle with its reason, never a patch for one effect. Round 31 tried eight new requests, from chain lightning to a pixel-art charge: the skill won two clearly, came out slightly ahead on four and lost two (a poison cloud that read as dust and a charge that was too quiet), and those losses are the next principles to work on. The harness, the protocol and the results of every round are in [`evals/`](evals/README.md).
 
 ## License
 
