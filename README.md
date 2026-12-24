@@ -7,12 +7,15 @@ Six styles, three engines, tested blind against agents without it.
 
 [![Stars](https://img.shields.io/github/stars/MRRengi/rng-vfx?style=flat&color=e0b04a)](https://github.com/MRRengi/rng-vfx/stargazers)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Website](https://img.shields.io/badge/site-rengi.dev%2Fvfx-111)](https://rengi.dev/vfx)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757)](#install)
 [![Codex · Cursor](https://img.shields.io/badge/Codex%20%C2%B7%20Cursor-AGENTS.md-555)](AGENTS.md)
 
 <img src="docs/showreel.gif" width="100%" alt="rng-vfx showreel: black hole, anime dash, fuel barrel, sci-fi shield, divine slash, meteor, skeleton summon, MOBA heal, toon fireball, frag grenade">
 
 [Gallery](#gallery) · [With and without](#same-prompt-with-and-without-the-skill) · [Why](#why) · [What's inside](#whats-inside) · [Install](#install) · [How it was tested](#how-it-was-tested) · [Resources](docs/RESOURCES.md)
+
+⭐ **If it made your effects better, a star helps other developers find it.**
 
 </div>
 
@@ -145,6 +148,8 @@ The knowledge comes from classical effects animation (Gilland), Riot's League of
 **Any agent that reads skills:** copy `skills/rng-vfx/` into the agent's skills folder (for Claude Code: `~/.claude/skills/rng-vfx/`).
 
 **Codex, Cursor and others:** point them at [`AGENTS.md`](AGENTS.md), which routes to the same files.
+
+**Guides on the website:** by engine ([Unity](https://rengi.dev/vfx/unity) · [Unreal](https://rengi.dev/vfx/unreal) · [three.js](https://rengi.dev/vfx/threejs)) and by style ([anime](https://rengi.dev/vfx/anime) · [stylized MOBA](https://rengi.dev/vfx/stylized) · [realism](https://rengi.dev/vfx/realism) · [dark fantasy](https://rengi.dev/vfx/dark-fantasy) · [pixel art](https://rengi.dev/vfx/pixel)). More free tools and skills for game developers at [rengi.dev](https://rengi.dev).
 
 ## How it was tested
 
