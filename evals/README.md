@@ -15,7 +15,7 @@ Project setup and delivery: <path>/evals/harness.md. Output folder: <out>/<task>
 VFX skill: <path>/skills/rng-vfx/   (skill run only)
 ```
 
-Rounds 1 - 7 used briefs written by Claude; from round 8 on the user writes them.
+Rounds 1 - 7 used briefs written by Claude; from round 8 on the user writes them. Since round 27 the agents also get a short note on rendering their review frames on the PC's real GPU instead of software WebGL, and the rounds' clips are rendered the same way.
 
 ## Results so far
 
@@ -61,3 +61,16 @@ Rounds 27 - 30 added a batch of knowledge from about 300 sources (GDC talks, stu
 - Readability (hard boundaries for zones, telegraph minimums set by reaction time, distance compensation, threat carried by motion, judging in context): the boss slam gained a warning ring on the exact radius before the hit and kept the whole circle readable, where the baseline had no warning and buried the zone in dust. Kept.
 - Timing (variation in speeds and rhythms, sustains with their own release, no dead stops between phases, scaled hit stop, trauma-based shake): the freeze showed clearer stages and gusting surges instead of the dummy turning white at once. Kept.
 - Construction and performance (multiplied noise octaves, erosion rules, primitive per phase, particles in the scene's light and fog, shared wind, contained magic; overdraw, priorities, pooling, bloom fireflies): the freeze read the wind direction more strongly and the slam gained heaving crust and a boundary dust wall, with no regressions. Kept.
+
+Round 31 tested the skill as it is after rounds 27 - 30 on eight new requests from the user, each run once with the skill and once without, across new event types and footprints. The verdicts were written by the agent that ran the round, from side-by-side frame sheets of both cameras, and still wait for the user's own look. The skill won clearly on two, came out slightly ahead on four and lost two. Its losses and near-misses were turned into proposals for discussion; the skill was not changed in this round.
+
+- **A MOBA heal over time on an ally, "so you can see it ticking for a couple of seconds":** the skill's version clearly better. Four distinct ticks (a ring pulse, a band of light sweeping up the body, rising crosses, a stepped health bar) with quiet between them, where the baseline was a constant fountain of sparkles that read as an aura.
+- **A ZZZ-style anime dash-teleport about 6 m forward:** the skill's version better. A wind-up with a glint, a saturated cyan streak that fills the whole line from the gameplay camera, and a designed break-up, against a baseline that was faster but almost all white on a light grey ground.
+- **A LoL-style chain lightning over three or four enemies:** close, the skill slightly ahead on world reaction, timing and residue, but its bolts were soft tubes carried by a halo where the baseline's had a crisp, high-contrast core.
+- **A realistic meteor hitting an area:** close, the skill slightly ahead for a game (it kept the view clear and the matter lit), but it drew a meteor like a frag grenade, all dirt and a cold crater, while the baseline remembered that a meteor is hot.
+- **Realistic Sekiro-style parry sparks:** close to a tie, the skill ahead on staging, hit stop and residue. Both bursts were far smaller than Sekiro's from the gameplay camera.
+- **A toon fire projectile that explodes on an enemy:** close, the skill ahead on style and designed shapes (round puffs that pop and shrink), the baseline ahead on the contact moment.
+- **A dark fantasy poison cloud that holds for a few seconds:** the baseline won. The skill's gas was lit olive matter with the only green on a floor line, so it read as dust, and the damage on the target was too subtle to see. The baseline's crude green pool read at once as poison.
+- **A pixel-art charge and a wave forward:** the baseline won. The skill's pixel craft was the best of the round, but it treated the charge as a slow process, so the charge barely read, where the baseline built a growing hadouken orb.
+
+The proposals that came out of it: gameplay meaning (a hazard's or a status's colour code) goes on the primary shape before material and style taste; a charge is an anticipation that grows in stages, not a process; energy keeps a hard designed body that reads with bloom off; explosions are typed by their energy source and size (a meteor melts what it hits); and the review measures the peak against the reference at the gameplay camera, since style defaults like "a real flash is small" are not ceilings.
